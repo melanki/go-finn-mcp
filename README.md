@@ -102,9 +102,16 @@ go-finn-mcp -http :8080
 
 The MCP endpoint is `/mcp` and `/healthz` returns `ok`. There is no authentication, so keep it on a private network.
 
+A prebuilt image is published to GitHub Container Registry:
+
 ```bash
-docker build -t go-finn-mcp .
-docker run --rm -p 8080:8080 go-finn-mcp
+docker run --rm -p 8080:8080 ghcr.io/melanki/go-finn-mcp:0.1.0
+```
+
+Register the HTTP endpoint with Claude Code:
+
+```bash
+claude mcp add --transport http finn http://<host>:8080/mcp
 ```
 
 ## A note on untrusted content
